@@ -1,0 +1,13 @@
+
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+
+X = [[10,100],[20,200],[15,150],[90,900],
+     [80,800],[100,950],[12,120],[95,850]]
+y = [0,0,0,1,1,1,0,1]
+
+m = RandomForestClassifier(random_state=42).fit(X,y)
+p = m.predict(X)
+
+print("Predictions:", ["Attack" if i else "Normal" for i in p])
+print("Accuracy:", accuracy_score(y,p))

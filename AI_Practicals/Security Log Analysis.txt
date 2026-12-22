@@ -1,0 +1,18 @@
+
+from collections import Counter
+
+logs = [
+    "admin failed",
+    "user1 success",
+    "admin failed",
+    "root failed",
+    "admin failed",
+    "user2 success"
+]
+
+failed = [x.split()[0] for x in logs if "failed" in x]
+print("Failed Logins:", Counter(failed))
+
+for user,count in Counter(failed).items():
+    if count >= 3:
+        print("Suspicious Activity:", user)

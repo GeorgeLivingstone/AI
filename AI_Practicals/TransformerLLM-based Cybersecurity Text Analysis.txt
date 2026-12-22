@@ -1,0 +1,7 @@
+import torch
+from transformers import pipeline
+
+model = pipeline("sentiment-analysis")
+text = "This malware attack threatens network security."
+
+print(model(text))

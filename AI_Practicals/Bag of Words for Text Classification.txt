@@ -1,0 +1,12 @@
+
+from sklearn.feature_extraction.text import CountVectorizer
+
+docs = ["I love cyber security",
+        "Cyber security is important",
+        "I love machine learning"]
+
+v = CountVectorizer()
+X = v.fit_transform(docs)
+
+print("Words:", v.get_feature_names_out())
+print("Bag of Words:\n", X.toarray())

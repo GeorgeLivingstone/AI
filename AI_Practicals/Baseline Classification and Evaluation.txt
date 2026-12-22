@@ -1,0 +1,20 @@
+
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import *
+
+X,y = make_classification(n_samples=100, random_state=42)
+a,b,c,d = train_test_split(X,y,random_state=42)
+
+m = LogisticRegression().fit(a,c)
+p = m.predict(b)
+
+print("Confusion Matrix:\n", confusion_matrix(d,p))
+print("Accuracy:", accuracy_score(d,p))
+print("Precision:", precision_score(d,p))
+print("Recall:", recall_score(d,p))
+print("F1 Score:", f1_score(d,p))
+print("ROC-AUC:", roc_auc_score(d,m.predict_proba(b)[:,1]))
+print("False Positives:", confusion_matrix(d,p)[0][1])
+print("False Negatives:", confusion_matrix(d,p)[1][0])

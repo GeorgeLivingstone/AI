@@ -1,0 +1,10 @@
+
+from sklearn.ensemble import IsolationForest
+
+X = [[10],[12],[11],[13],[9],[100],[110]]
+
+model = IsolationForest(contamination=0.25, random_state=42)
+result = model.fit_predict(X)
+
+for x,r in zip(X,result):
+    print(x, "Anomaly" if r == -1 else "Normal")
